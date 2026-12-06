@@ -1,0 +1,41 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const test = require('node:test')
+
+const read = (relative) => fs.readFileSync(path.join(__dirname, '..', relative), 'utf8')
+
+test('settings diagnostics uses the authenticated backend contract and real runtime versions', () => {
+  const api = read('src/services/api.ts')
+  const panel = read('src/components/SystemDiagnosticsPanel.tsx')
+  const preload = read('electron/preload.js')
+
+  assert.match(api, /request<SystemDiagnostics>\('GET', '\/api\/diagnostics\/system', undefined, \{ maxAttempts: 1, signal \}\)/)
+  assert.match(preload, /runtimeVersions:[\s\S]*process\.versions\.electron[\s\S]*process\.versions\.chrome[\s\S]*process\.versions\.node/)
+  assert.match(panel, /getSystemDiagnostics\(controller\.signal\)/)
+  assert.match(panel, /DIAGNOSTICS_TIMEOUT_MS = 4_000/)
+  assert.match(panel, /controller\.abort\(\)/)
+  assert.match(panel, /window\.electronAPI\?\.gpsWatch\?\.status\(\)/)
+})
+
+test('diagnostics keeps unknown evidence visible and reports missing strict-group members', () => {
+  const api = read('src/services/api.ts')
+  const panel = read('src/components/SystemDiagnosticsPanel.tsx')
+  const settings = read('src/components/SettingsPage.tsx')
+  const strings = read('src/i18n/strings.ts')
+
+  assert.match(panel, /valueOrUnknown/)
+  assert.match(panel, /missing_udids/)
+  assert.match(panel, /diagnostics\.not_verified/)
+  assert.match(panel, /diagnostics-device-list/)
+  assert.match(panel, /worker_pid/)
+  assert.match(panel, /worker_age_seconds/)
+  assert.match(panel, /terminal_reason/)
+  assert.match(panel, /last_success_age_seconds/)
+  assert.match(panel, /recovery_reason/)
+  assert.match(api, /export interface SystemDiagnosticsDevice/)
+  assert.match(api, /devices\?: SystemDiagnosticsDevice\[\]/)
+  assert.match(settings, /<SystemDiagnosticsPanel \/>/)
+  assert.match(strings, /'diagnostics\.group_title'/)
+  assert.match(strings, /'diagnostics\.last_checked'/)
+})

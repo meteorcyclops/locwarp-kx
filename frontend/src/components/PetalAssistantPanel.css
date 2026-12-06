@@ -1,0 +1,439 @@
+.petal-assistant {
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 217, 61, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(53, 45, 31, 0.84), rgba(25, 28, 40, 0.85));
+  box-shadow: 0 7px 18px rgba(12, 18, 40, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  container-type: inline-size;
+}
+
+.petal-assistant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border: 0;
+  color: #f4f0dd;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.petal-assistant-header:hover { background: rgba(255, 217, 61, 0.06); }
+.petal-assistant-header.is-page-heading { cursor: default; }
+.petal-assistant-header.is-page-heading:hover { background: transparent; }
+.petal-assistant-heading,
+.petal-assistant-header-side {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.petal-assistant-heading { gap: 8px; }
+.petal-assistant-heading > span:last-child { display: grid; gap: 1px; min-width: 0; }
+.petal-assistant-heading strong { font-size: 12px; line-height: 1.35; }
+.petal-assistant-heading small { color: rgba(255, 245, 202, 0.58); font-size: 9px; line-height: 1.3; }
+.petal-assistant-flower {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  color: #ffe27a;
+  border: 1px solid rgba(255, 217, 61, 0.36);
+  border-radius: 9px;
+  background: rgba(255, 217, 61, 0.1);
+  font-size: 16px;
+}
+.petal-assistant-header-side { gap: 5px; flex-shrink: 0; }
+.petal-assistant-chevron { color: rgba(255, 255, 255, 0.54); font-size: 15px; line-height: 1; }
+.petal-status-badge {
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.petal-status-badge.tone-ok { color: #94ecc8; border-color: rgba(78, 205, 196, 0.36); background: rgba(78, 205, 196, 0.12); }
+.petal-status-badge.tone-busy { color: #ffe28b; border-color: rgba(255, 217, 61, 0.34); background: rgba(255, 217, 61, 0.1); }
+.petal-status-badge.tone-warning { color: #ffd092; border-color: rgba(255, 160, 67, 0.38); background: rgba(255, 152, 0, 0.1); }
+.petal-status-badge.tone-error { color: #ffabb0; border-color: rgba(255, 71, 87, 0.4); background: rgba(255, 71, 87, 0.1); }
+.petal-status-badge.tone-unknown { color: rgba(255, 255, 255, 0.58); }
+
+.petal-assistant-body { display: grid; gap: 9px; padding: 0 11px 11px; }
+.petal-assistant-intro { display: grid; gap: 3px; color: rgba(255, 255, 255, 0.72); font-size: 10px; line-height: 1.45; }
+.petal-assistant-intro p { overflow-wrap: anywhere; }
+.petal-assistant-manual-note { color: #ffe4a2; }
+
+.petal-readiness {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(154, 160, 180, 0.2);
+  border-radius: 9px;
+  color: #dce1ed;
+  background: rgba(154, 160, 180, 0.07);
+}
+.petal-readiness-dot { width: 7px; height: 7px; margin-top: 4px; flex: 0 0 7px; border-radius: 50%; background: #9aa0b4; }
+.petal-readiness-copy { display: grid; gap: 2px; min-width: 0; }
+.petal-readiness-copy strong { font-size: 10px; font-weight: 650; overflow-wrap: anywhere; }
+.petal-readiness-copy small { color: rgba(255, 255, 255, 0.52); font-size: 9px; overflow-wrap: anywhere; }
+.petal-readiness.freshness-fresh { border-color: rgba(78, 205, 196, 0.28); background: rgba(78, 205, 196, 0.07); }
+.petal-readiness.freshness-fresh .petal-readiness-dot { background: #4ecdc4; box-shadow: 0 0 7px rgba(78, 205, 196, 0.5); }
+.petal-readiness.freshness-stale { border-color: rgba(255, 160, 67, 0.32); background: rgba(255, 152, 0, 0.07); }
+.petal-readiness.freshness-stale .petal-readiness-dot { background: #ffab55; }
+
+.petal-assistant-error {
+  padding: 7px 8px;
+  border: 1px solid rgba(255, 71, 87, 0.28);
+  border-radius: 7px;
+  color: #ffb4b8;
+  background: rgba(255, 71, 87, 0.09);
+  font-size: 10px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.petal-assistant-reason { color: #ffd89a; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+
+.petal-diagnostics {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(154, 160, 180, 0.2);
+  border-radius: 9px;
+  background: rgba(154, 160, 180, 0.06);
+}
+.petal-diagnostics-heading,
+.petal-diagnostic-group-title,
+.petal-touch-safety {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 0;
+}
+.petal-diagnostics-heading .petal-section-title { color: rgba(255, 255, 255, 0.72); }
+.petal-diagnostics-wait-label { color: #ffd092; font-size: 10px; font-weight: 650; }
+.petal-diagnostics-evidence {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.petal-diagnostics-evidence > div,
+.petal-diagnostic-action > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.045);
+}
+.petal-diagnostics-evidence span,
+.petal-diagnostic-action span {
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 9px;
+}
+.petal-diagnostics-evidence strong,
+.petal-diagnostic-action strong {
+  min-width: 0;
+  color: #e1e7fb;
+  font-size: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.petal-diagnostics-retry {
+  display: grid;
+  gap: 2px;
+  padding: 6px 7px;
+  border-left: 2px solid #ffab55;
+  color: #ffe0ab;
+  background: rgba(255, 160, 67, 0.08);
+}
+.petal-diagnostics-retry strong { font-size: 10px; }
+.petal-diagnostics-retry span { color: rgba(255, 244, 216, 0.66); font-size: 9px; }
+.petal-diagnostic-details { min-width: 0; }
+.petal-diagnostic-details summary {
+  padding: 5px 6px;
+  border-radius: 6px;
+  color: #dce4ff;
+  background: rgba(108, 140, 255, 0.08);
+  font-size: 10px;
+  cursor: pointer;
+}
+.petal-diagnostic-groups { display: grid; gap: 6px; min-width: 0; }
+.petal-diagnostic-group { display: grid; gap: 3px; min-width: 0; }
+.petal-diagnostic-group-title { justify-content: flex-start; font-size: 9px; font-weight: 650; }
+.petal-diagnostic-group ul { display: grid; gap: 2px; padding: 0 0 0 16px; margin: 0; }
+.petal-diagnostic-group li { font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.petal-diagnostic-blocking .petal-diagnostic-group-title,
+.petal-diagnostic-blocking li { color: #ffb4b8; }
+.petal-diagnostic-skipped .petal-diagnostic-group-title,
+.petal-diagnostic-skipped li { color: #ffd99b; }
+.petal-diagnostic-action { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; }
+.petal-diagnostic-action > div:last-child { grid-column: 1 / -1; }
+.petal-touch-safety {
+  justify-content: flex-start;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.petal-touch-safety strong { color: #9ee6cf; font-size: 10px; font-weight: 650; }
+.petal-touch-safety span { color: rgba(255, 255, 255, 0.53); font-size: 9px; }
+.petal-touch-safety.is-paused strong { color: #ffd092; }
+.petal-device-meta { display: grid; gap: 2px; min-width: 0; color: rgba(255, 255, 255, 0.47); font-size: 9px; }
+.petal-device-meta code { color: rgba(218, 226, 255, 0.72); font-size: 8px; overflow-wrap: anywhere; }
+
+.petal-assistant-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+.petal-action-button {
+  min-width: 0;
+  padding: 7px 6px;
+  border: 1px solid rgba(108, 140, 255, 0.38);
+  border-radius: 7px;
+  color: #dce4ff;
+  background: rgba(108, 140, 255, 0.15);
+  font-size: 10px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.petal-action-button:hover:not(:disabled) { background: rgba(108, 140, 255, 0.25); }
+.petal-action-button:disabled { opacity: 0.42; cursor: default; }
+.petal-action-stop { border-color: rgba(255, 160, 67, 0.32); color: #ffd5a2; background: rgba(255, 160, 67, 0.08); }
+.petal-assistant-stop-note { color: rgba(255, 255, 255, 0.47); font-size: 9px; line-height: 1.4; overflow-wrap: anywhere; }
+
+.petal-rule-card,
+.petal-inventory,
+.petal-history {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.petal-section-title { color: rgba(255, 255, 255, 0.62); font-size: 9px; font-weight: 650; letter-spacing: 0.04em; }
+.petal-rule-card small { color: rgba(255, 255, 255, 0.48); font-size: 9px; line-height: 1.4; }
+.petal-order { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.petal-order-chip { padding: 3px 5px; border: 1px solid rgba(255, 217, 61, 0.26); border-radius: 5px; color: #ffe99d; background: rgba(255, 217, 61, 0.08); font-size: 9px; }
+.petal-order-arrow, .petal-order-loop { color: rgba(255, 255, 255, 0.48); font-size: 10px; }
+
+.petal-current-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.petal-current-grid > div { display: grid; gap: 2px; min-width: 0; padding: 6px 7px; border-radius: 7px; background: rgba(255, 255, 255, 0.04); }
+.petal-current-grid span { color: rgba(255, 255, 255, 0.48); font-size: 9px; }
+.petal-current-grid strong { color: #dfe6fb; font-size: 10px; font-weight: 600; overflow-wrap: anywhere; }
+.petal-inventory-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.petal-inventory-grid > span { display: grid; gap: 2px; min-width: 0; padding: 5px 3px; text-align: center; border-radius: 6px; background: rgba(255, 255, 255, 0.04); }
+.petal-inventory-grid span span { color: rgba(255, 255, 255, 0.5); font-size: 8px; }
+.petal-inventory-grid strong { color: #e5ebff; font-size: 10px; font-weight: 600; }
+
+.petal-history ol { display: grid; gap: 5px; padding: 0; margin: 0; list-style: none; }
+.petal-history li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px; min-width: 0; font-size: 9px; line-height: 1.4; }
+.petal-history time { color: rgba(255, 255, 255, 0.45); white-space: nowrap; }
+.petal-history li span { color: #d2daef; overflow-wrap: anywhere; }
+.petal-empty-history { color: rgba(255, 255, 255, 0.45); font-size: 9px; }
+
+@media (max-width: 360px) {
+  .petal-assistant-actions { grid-template-columns: 1fr; }
+  .petal-inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .petal-diagnostics-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Keep this status panel readable in the narrow desktop sidebar. */
+.petal-assistant-heading strong { font-size: 13px; }
+.petal-assistant-heading small, .petal-status-badge { font-size: 10px; }
+.petal-assistant-intro, .petal-assistant-reason, .petal-assistant-error,
+.petal-readiness-copy strong, .petal-action-button { font-size: 12px; line-height: 1.5; }
+.petal-readiness-copy small, .petal-assistant-stop-note, .petal-rule-card small,
+.petal-section-title, .petal-device-meta, .petal-current-grid span,
+.petal-inventory-grid span span, .petal-history li, .petal-empty-history { font-size: 11px; line-height: 1.5; }
+.petal-diagnostics, .petal-diagnostic-details summary, .petal-diagnostic-group li,
+.petal-diagnostics-retry strong, .petal-diagnostics-evidence span,
+.petal-diagnostics-evidence strong, .petal-diagnostic-action span,
+.petal-diagnostic-action strong, .petal-touch-safety strong, .petal-touch-safety span { font-size: 11px; line-height: 1.5; }
+.petal-current-grid strong, .petal-inventory-grid strong { font-size: 13px; }
+.petal-order-chip { font-size: 11px; }
+.petal-device-meta summary { cursor: pointer; }
+.petal-device-meta code { font-size: 10px; }
+.petal-history li { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+
+.petal-queue-card,
+.petal-catalog-card { display: grid; gap: 8px; min-width: 0; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.petal-queue-progress { display: grid; gap: 8px; min-width: 0; padding: 9px; border: 1px solid rgba(78, 205, 196, 0.24); border-radius: 8px; background: rgba(78, 205, 196, 0.055); }
+.petal-queue-progress-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.petal-queue-progress-summary > span { display: grid; gap: 2px; min-width: 0; padding: 5px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.045); }
+.petal-queue-progress-summary small { color: rgba(255, 255, 255, 0.5); font-size: 9px; }
+.petal-queue-progress-summary strong { color: #dff9ee; font-size: 11px; overflow-wrap: anywhere; }
+.petal-queue-progress-locate { margin: 0; padding: 6px 7px; border-left: 2px solid #ffe27a; color: #ffe4a6; font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+.petal-queue-progress-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.petal-queue-progress-chip { padding: 3px 5px; border: 1px solid rgba(174, 192, 231, 0.2); border-radius: 5px; color: #dce4ff; background: rgba(124, 155, 218, 0.08); font-size: 9px; line-height: 1.35; }
+.petal-queue-progress-chip.state-current { border-color: rgba(78, 205, 196, 0.42); color: #9ee6cf; background: rgba(78, 205, 196, 0.1); }
+.petal-queue-progress-chip.state-low,
+.petal-queue-progress-chip.state-empty,
+.petal-queue-progress-chip.state-skipped,
+.petal-queue-progress-chip.state-not_found { border-color: rgba(255, 160, 67, 0.34); color: #ffd092; }
+.petal-queue-progress-chip.state-unknown { color: #b6bfd3; }
+.petal-editor-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.petal-editor-heading > div { display: grid; gap: 2px; min-width: 0; }
+.petal-editor-heading .petal-section-title { font-size: 12px; color: #f0e6c5; }
+.petal-editor-heading small,
+.petal-editor-help,
+.petal-catalog-updated { color: #adb2c4; font-size: 11px; line-height: 1.55; overflow-wrap: anywhere; }
+.petal-assistant p { margin: 0; }
+.petal-queue-list,
+.petal-catalog-list { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.petal-queue-row { display: grid; gap: 6px; min-width: 0; padding: 7px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9px; background: rgba(255, 255, 255, 0.035); }
+.petal-queue-row.is-current { border-color: rgba(98, 220, 179, 0.38); background: rgba(70, 165, 137, 0.075); }
+.petal-queue-row.is-drop-target { border-color: #ffe27a; box-shadow: inset 0 2px 0 #ffe27a; }
+.petal-queue-row-heading { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.petal-queue-position { color: #9097ac; font-size: 10px; font-variant-numeric: tabular-nums; }
+.petal-queue-name { display: grid; flex: 1; gap: 1px; min-width: 0; }
+.petal-queue-name strong,
+.petal-catalog-name strong { color: #e8ecf7; font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.petal-queue-name small,
+.petal-catalog-name small { color: #aeb6ca; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.petal-queue-order-buttons { display: inline-flex; flex-shrink: 0; gap: 3px; }
+.petal-mini-button,
+.petal-drag-handle,
+.petal-remove-button { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; min-height: 28px; padding: 3px 6px; border: 1px solid rgba(174, 192, 231, 0.2); border-radius: 5px; color: #dce4ff; background: rgba(124, 155, 218, 0.1); font-family: inherit; font-size: 11px; line-height: 1.4; cursor: pointer; }
+.petal-mini-button:hover:not(:disabled) { background: rgba(124, 155, 218, 0.24); }
+.petal-drag-handle { min-width: 22px; padding: 2px; border-color: transparent; background: transparent; color: #a8b0c4; font-size: 19px; cursor: grab; touch-action: auto; }
+.petal-drag-handle:active { cursor: grabbing; }
+.petal-mini-button:disabled,
+.petal-drag-handle:disabled,
+.petal-remove-button:disabled { opacity: 0.4; cursor: default; }
+.petal-queue-row-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; min-width: 0; padding-left: 27px; }
+.petal-reserve { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.petal-reserve label { display: inline-flex; align-items: center; gap: 4px; color: #b6bfd3; font-size: 10px; }
+.petal-reserve input { box-sizing: border-box; width: 57px; min-width: 0; height: 27px; padding: 3px 4px; border: 1px solid rgba(179, 193, 225, 0.28); border-radius: 5px; color: #e8ecf7; background: rgba(5, 13, 27, 0.34); font-family: inherit; font-size: 11px; }
+.petal-reserve input[aria-invalid="true"] { border-color: #ffb4b8; }
+.petal-inline-error { flex-basis: 100%; color: #ffb4b8; font-size: 10px; }
+.petal-remove-button { min-height: 26px; border-color: transparent; color: #bdc3d3; background: transparent; font-size: 10px; }
+.petal-remove-button:hover:not(:disabled) { color: #ffb4b8; background: rgba(255, 120, 120, 0.08); }
+.petal-repeat-toggle { display: flex; align-items: flex-start; gap: 7px; padding: 7px; border-radius: 7px; background: rgba(255, 217, 61, 0.045); cursor: pointer; }
+.petal-repeat-toggle input { margin: 3px 0 0; accent-color: #edc863; }
+.petal-repeat-toggle > span { display: grid; gap: 3px; min-width: 0; }
+.petal-repeat-toggle strong { color: #e4dcbd; font-size: 11px; font-weight: 550; }
+.petal-repeat-toggle small { color: #abb3c7; font-size: 10px; line-height: 1.55; }
+.petal-queue-notice { color: #e3d5a0; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.petal-queue-notice:empty { display: none; }
+.petal-queue-bulk-controls,
+.petal-catalog-bulk { display: flex; align-items: end; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.petal-queue-bulk-controls label,
+.petal-catalog-bulk label,
+.petal-catalog-sort { display: inline-flex; align-items: center; gap: 4px; color: #b6bfd3; font-size: 10px; }
+.petal-queue-bulk-controls input,
+.petal-catalog-bulk input { box-sizing: border-box; width: 72px; min-width: 0; height: 27px; padding: 3px 5px; border: 1px solid rgba(179, 193, 225, 0.28); border-radius: 5px; color: #e8ecf7; background: rgba(5, 13, 27, 0.34); font-family: inherit; font-size: 11px; }
+.petal-queue-summary { display: grid; gap: 2px; padding: 7px 8px; border-radius: 7px; color: #d8e7f0; background: rgba(78, 205, 196, 0.07); font-size: 10px; line-height: 1.45; }
+.petal-queue-summary strong { color: #9ee6cf; font-size: 11px; }
+.petal-queue-summary span { color: #b9cad0; }
+.petal-save-queue-button { width: 100%; border-color: rgba(78, 205, 196, 0.35); color: #b8f0db; background: rgba(78, 205, 196, 0.09); }
+.petal-save-queue-button:hover:not(:disabled) { background: rgba(78, 205, 196, 0.17); }
+.petal-scan-button { width: 100%; border-color: rgba(239, 205, 111, 0.35); color: #f3e1af; background: rgba(230, 190, 95, 0.09); }
+.petal-scan-button:hover:not(:disabled) { background: rgba(230, 190, 95, 0.17); }
+.petal-scan-blocked { color: #ffd092; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.petal-scan-progress { border-left-color: #ffe27a; }
+.petal-catalog-coverage { display: grid; gap: 5px; min-width: 0; padding: 7px 8px; border: 1px solid rgba(174, 192, 231, 0.16); border-radius: 7px; color: #cdd5e8; background: rgba(124, 155, 218, 0.055); font-size: 11px; line-height: 1.45; }
+.petal-catalog-coverage.is-stale { border-color: rgba(255, 160, 67, 0.38); background: rgba(255, 152, 0, 0.07); }
+.petal-catalog-coverage > strong { color: #eee6c5; font-size: 11px; }
+.petal-catalog-coverage > span { overflow-wrap: anywhere; }
+.petal-catalog-age { color: #ffd092; }
+.petal-catalog-coverage-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+.petal-catalog-coverage-grid > span { display: grid; gap: 1px; min-width: 0; padding: 4px 3px; border-radius: 5px; background: rgba(255, 255, 255, 0.045); text-align: center; }
+.petal-catalog-coverage-grid small { color: #909bb4; font-size: 9px; overflow-wrap: anywhere; }
+.petal-catalog-coverage-grid strong { color: #e5ebff; font-size: 12px; font-variant-numeric: tabular-nums; }
+.petal-catalog-search { display: block; min-width: 0; }
+.petal-catalog-search input { box-sizing: border-box; width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid rgba(174, 192, 231, 0.2); border-radius: 6px; color: #dce4ff; background: rgba(5, 13, 27, 0.24); font-family: inherit; font-size: 11px; }
+.petal-catalog-search input::placeholder { color: #929bb2; }
+.petal-catalog-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 5px; min-width: 0; }
+.petal-catalog-sort { display: grid; gap: 3px; align-items: stretch; }
+.petal-catalog-sort select { min-height: 28px; padding: 3px 5px; border: 1px solid rgba(174, 192, 231, 0.2); border-radius: 5px; color: #dce4ff; background: rgba(5, 13, 27, 0.3); font-family: inherit; font-size: 11px; }
+.petal-catalog-list { max-height: 330px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.petal-catalog-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.055); }
+.petal-catalog-name { display: grid; gap: 2px; min-width: 0; }
+.petal-catalog-count { display: grid; min-width: 0; text-align: right; color: #e4e9f5; font-size: 12px; font-variant-numeric: tabular-nums; }
+.petal-catalog-count small { color: #909bb4; font-size: 9px; }
+.petal-catalog-count.is-stale { color: #ffc98d; }
+.petal-catalog-count.is-zero { color: #c8d2e5; }
+.petal-add-button { white-space: nowrap; }
+.petal-all-diagnostics > summary { margin-bottom: 7px; }
+.petal-all-diagnostics > section + section { margin-top: 7px; }
+.petal-assistant :is(button, input, summary):focus-visible { outline: 2px solid #ffe27a; outline-offset: 2px; }
+.petal-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@container (max-width: 285px) {
+  .petal-queue-row-controls { padding-left: 0; }
+  .petal-queue-row-heading { gap: 3px; }
+  .petal-queue-position { display: none; }
+  .petal-catalog-list > li { gap: 4px; }
+  .petal-add-button { padding-left: 4px; padding-right: 4px; }
+  .petal-catalog-name strong { font-size: 11px; }
+  .petal-diagnostics-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .petal-catalog-coverage-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .petal-editor-heading .petal-status-badge { white-space: normal; }
+}
+
+/* What stopped and what to do: shown first, above the long guide. */
+.petal-attention {
+  display: grid;
+  gap: 3px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 71, 87, 0.42);
+  border-radius: 9px;
+  color: #ffd2d5;
+  background: rgba(255, 71, 87, 0.12);
+}
+.petal-attention strong { color: #ffe1e3; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.petal-attention p { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.petal-attention.tone-warn { border-color: rgba(255, 160, 67, 0.42); color: #ffe2bd; background: rgba(255, 152, 0, 0.11); }
+.petal-attention.tone-warn strong { color: #ffe9cc; }
+
+.petal-assistant-guide { color: rgba(255, 255, 255, 0.6); font-size: 11px; line-height: 1.5; }
+.petal-assistant-guide summary { cursor: pointer; color: rgba(255, 255, 255, 0.55); }
+.petal-assistant-guide p { margin-top: 3px; overflow-wrap: anywhere; }
+
+/* Runner signing countdown and one-click renewal. */
+.petal-runner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid rgba(154, 160, 180, 0.2);
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(154, 160, 180, 0.06);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.petal-runner-copy { display: grid; flex: 1 1 auto; gap: 2px; min-width: 0; }
+.petal-runner-copy span, .petal-runner-copy small { overflow-wrap: anywhere; }
+.petal-runner-copy small { color: rgba(255, 255, 255, 0.58); font-size: 11px; }
+.petal-runner.tone-warn { border-color: rgba(255, 160, 67, 0.38); color: #ffe0b5; background: rgba(255, 152, 0, 0.08); }
+.petal-runner.tone-error { border-color: rgba(255, 71, 87, 0.4); color: #ffc4c8; background: rgba(255, 71, 87, 0.09); }
+.petal-runner-renew { flex: 0 0 auto; white-space: nowrap; }
+
+/* Measured planting rate per route speed. */
+.petal-speed-compare { display: grid; gap: 5px; }
+.petal-speed-compare ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.petal-speed-compare li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1px 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.petal-speed-compare li span { color: rgba(255, 255, 255, 0.7); overflow-wrap: anywhere; }
+.petal-speed-compare li strong { color: #dfe6fb; font-size: 12px; font-weight: 650; }
+.petal-speed-compare li small { grid-column: 1 / -1; color: rgba(255, 255, 255, 0.48); font-size: 10px; }
+.petal-speed-compare li.is-best { border: 1px solid rgba(78, 205, 196, 0.4); background: rgba(78, 205, 196, 0.08); }
+.petal-speed-compare li.is-best strong { color: #94ecc8; }

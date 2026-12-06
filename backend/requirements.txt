@@ -1,0 +1,28 @@
+# v0.2.196's userspace WiFi tunnel API (UserspaceRsdTunnel/UserspaceDialPlane)
+# is provided by pymobiledevice3 11.2.x. Pin the exact version exercised by the
+# kx.18 frozen-worker and package gates so a rebuild cannot silently change the
+# per-UDID worker/fallback transport.
+pymobiledevice3==11.2.4
+# pymobiledevice3 11.2.4 checks the iPhone's RemotePairing SRP proof with
+# verify_proof(proof.hex().encode()), which only srptools 1.x accepts; 2.0.0
+# compares bytes with the raw digest, so Wi-Fi re-pairing always failed
+# (tests/test_srptools_pairing_compat.py).
+srptools==1.0.1
+fastapi>=0.141.1
+uvicorn[standard]>=0.52.4
+websockets>=16.0
+gpxpy>=1.6.0
+httpx>=0.27.0
+pydantic>=2.13.5
+python-multipart>=0.0.32
+psutil>=6.0
+Pillow==12.3.0
+# Windows petal OCR (scripts/petal_ocr_windows.py): Windows.Media.Ocr through
+# pywinrt.  Not installed on macOS, which uses the Swift/Vision helper.
+winrt-runtime>=3.0,<4; sys_platform == "win32"
+winrt-Windows.Foundation>=3.0,<4; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=3.0,<4; sys_platform == "win32"
+winrt-Windows.Globalization>=3.0,<4; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=3.0,<4; sys_platform == "win32"
+winrt-Windows.Media.Ocr>=3.0,<4; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=3.0,<4; sys_platform == "win32"
